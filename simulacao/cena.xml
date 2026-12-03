@@ -1,0 +1,67 @@
+<!--
+  Célula de fim de linha do Projeto 1 (esteira -> palete), agora com o iiwa
+  comandado em VELOCIDADE (ver iiwa14_velocidade.xml).
+  Unidades: metros. A base do robô está em (0,0,0), sobre um pedestal de 40 cm.
+-->
+<mujoco model="celula fim de linha - iiwa14 (velocidade)">
+  <include file="iiwa14_velocidade.xml"/>
+
+  <statistic center="0.15 0 0.3" extent="1.5"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="150" elevation="-25"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="piso" builtin="checker" mark="edge" rgb1="0.55 0.55 0.55" rgb2="0.45 0.45 0.45"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="piso" texture="piso" texuniform="true" texrepeat="4 4" reflectance="0.1"/>
+    <material name="pedestal" rgba="0.25 0.25 0.28 1"/>
+    <material name="lona" rgba="0.12 0.12 0.12 1"/>
+    <material name="metal" rgba="0.65 0.67 0.7 1"/>
+    <material name="madeira" rgba="0.72 0.55 0.33 1"/>
+    <material name="papelao" rgba="0.78 0.62 0.42 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.5" dir="0 0 -1" directional="true"/>
+    <geom name="chao" type="plane" pos="0 0 -0.4" size="0 0 0.05" material="piso"/>
+    <geom name="pedestal" type="box" pos="0 0 -0.2" size="0.18 0.18 0.2" material="pedestal"/>
+
+    <!-- Esteira (lado +y): topo da lona a 0.40 m acima da base do robô -->
+    <body name="esteira" pos="0.15 0.62 0">
+      <geom name="lona" type="box" pos="0 0 0.385" size="0.9 0.2 0.015" material="lona"/>
+      <geom name="lateral_1" type="box" pos="0 0.215 0.39" size="0.9 0.015 0.04" material="metal"/>
+      <geom name="lateral_2" type="box" pos="0 -0.215 0.39" size="0.9 0.015 0.04" material="metal"/>
+      <geom name="perna_1" type="box" pos="0.8 0.17 -0.025" size="0.03 0.03 0.375" material="metal"/>
+      <geom name="perna_2" type="box" pos="0.8 -0.17 -0.025" size="0.03 0.03 0.375" material="metal"/>
+      <geom name="perna_3" type="box" pos="-0.8 0.17 -0.025" size="0.03 0.03 0.375" material="metal"/>
+      <geom name="perna_4" type="box" pos="-0.8 -0.17 -0.025" size="0.03 0.03 0.375" material="metal"/>
+    </body>
+    <geom name="caixa_esteira_1" type="box" pos="0.25 0.62 0.475" size="0.075 0.075 0.075" material="papelao"/>
+    <geom name="caixa_esteira_2" type="box" pos="-0.40 0.62 0.475" size="0.075 0.075 0.075" material="papelao"/>
+
+    <!-- Palete (lado -y) -->
+    <body name="palete" pos="0.15 -0.65 -0.4">
+      <geom name="tabuas" type="box" pos="0 0 0.13" size="0.4 0.3 0.015" material="madeira"/>
+      <geom name="trave_1" type="box" pos="0 -0.25 0.0575" size="0.4 0.05 0.0575" material="madeira"/>
+      <geom name="trave_2" type="box" pos="0 0 0.0575" size="0.4 0.05 0.0575" material="madeira"/>
+      <geom name="trave_3" type="box" pos="0 0.25 0.0575" size="0.4 0.05 0.0575" material="madeira"/>
+    </body>
+    <geom name="palete_c1_a" type="box" pos="0.03 -0.77 -0.135" size="0.12 0.12 0.12" material="papelao"/>
+    <geom name="palete_c1_b" type="box" pos="0.27 -0.77 -0.135" size="0.12 0.12 0.12" material="papelao"/>
+    <geom name="palete_c1_c" type="box" pos="0.03 -0.53 -0.135" size="0.12 0.12 0.12" material="papelao"/>
+    <geom name="palete_c1_d" type="box" pos="0.27 -0.53 -0.135" size="0.12 0.12 0.12" material="papelao"/>
+    <geom name="palete_c2_a" type="box" pos="0.03 -0.77 0.105" size="0.12 0.12 0.12" material="papelao"/>
+    <geom name="palete_c2_b" type="box" pos="0.27 -0.77 0.105" size="0.12 0.12 0.12" material="papelao"/>
+    <geom name="palete_c2_c" type="box" pos="0.03 -0.53 0.105" size="0.12 0.12 0.12" material="papelao"/>
+
+    <!-- Marcador do alvo x_d(t): só visual, movido pelos scripts (mocap) -->
+    <body name="alvo" mocap="true" pos="0 0 -1">
+      <geom name="alvo" type="sphere" size="0.018" rgba="0.15 0.55 1 0.6" contype="0" conaffinity="0" group="1"/>
+    </body>
+  </worldbody>
+</mujoco>
